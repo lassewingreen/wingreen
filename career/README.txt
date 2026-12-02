@@ -11,9 +11,9 @@ year or provider is invented.
 
 The public PDF downloads are compiled from LaTeX, not generated from HTML:
 - Lasse-Wingreen-CV-DA.pdf: Danish, two pages.
-  Source project: /Users/lasse/Jobsøgning/CV-Generelt-Dansk/main.tex
+  Source project: /Users/lasse/Documents/Jobsøgning/CV-Generelt-Dansk/main.tex
 - Lasse-Wingreen-CV.pdf: English, two pages.
-  Source project: /Users/lasse/Jobsøgning/CV-Generelt-Engelsk/main.tex
+  Source project: /Users/lasse/Documents/Jobsøgning/CV-Generelt-Engelsk/main.tex
 Copy the newly compiled PDFs into this directory and update their URL cache hashes
 when the sources change. Both language downloads are linked on both public hubs
 and CV pages. The browser Print button prints the HTML page; it does not create

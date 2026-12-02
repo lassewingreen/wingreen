@@ -36,27 +36,63 @@
     document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
   }
   const clamp = n => Math.max(0,Math.min(1,n));
-  let requested = false;
-  function update() {
-    requested = false;
-    if (reduced.matches) return;
-    if (innerWidth >= 768 && hero) {
-      const progress = clamp(-hero.getBoundingClientRect().top / hero.offsetHeight);
-      left.style.transform = `translateX(${-progress*28}%)`;
-      right.style.transform = `translateX(${progress*22}%)`;
-      if (objects) objects.style.transform = `translateY(${-progress*14}%) scale(${1+progress*.08})`;
-      head.style.transform = `translateY(${progress*12}%)`;
-    } else [left,right,objects,head].forEach(el=>{if(el)el.style.transform='';});
-    if(fill){const box=fill.getBoundingClientRect();const progress=clamp((innerHeight*.87-box.top)/(box.height+innerHeight*.35));words.forEach((word,i)=>{word.style.opacity=String(.22+.78*clamp(progress*words.length-i));});}
-    if(footerHead){const box=footer.getBoundingClientRect();const progress=clamp((innerHeight-box.top)/(Math.min(box.height,innerHeight)));footerHead.style.transform=`translateY(${(1-progress)*70}%) rotate(${12+(1-progress)*16}deg)`;}
+  const styles = new WeakMap();
+  const setStyle = (element, property, value) => {
+    if (!element) return;
+    let previous = styles.get(element);
+    if (!previous) { previous = {}; styles.set(element, previous); }
+    if (previous[property] === value) return;
+    element.style[property] = value;
+    previous[property] = value;
+  };
+  let frame = null;
+  function cancelUpdate() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
   }
-  function requestUpdate(){if(!requested){requested=true;requestAnimationFrame(update);}}
+  function update() {
+    frame = null;
+    if (reduced.matches || document.hidden) return;
+    // Measure everything before changing styles, including at the breakpoint.
+    const viewportHeight = innerHeight;
+    const heroBox = innerWidth >= 768 && hero ? hero.getBoundingClientRect() : null;
+    const heroHeight = heroBox ? hero.offsetHeight : 0;
+    const fillBox = fill ? fill.getBoundingClientRect() : null;
+    const footerBox = footer && footerHead ? footer.getBoundingClientRect() : null;
+    if (heroBox) {
+      const progress = heroHeight > 0 ? clamp(-heroBox.top / heroHeight) : 0;
+      setStyle(left, 'transform', `translateX(${-progress*28}%)`);
+      setStyle(right, 'transform', `translateX(${progress*22}%)`);
+      setStyle(objects, 'transform', `translateY(${-progress*14}%) scale(${1+progress*.08})`);
+      setStyle(head, 'transform', `translateY(${progress*12}%)`);
+    } else [left,right,objects,head].forEach(el => setStyle(el, 'transform', ''));
+    if (fillBox) {
+      const distance = fillBox.height + viewportHeight*.35;
+      const progress = distance > 0 ? clamp((viewportHeight*.87-fillBox.top)/distance) : 0;
+      words.forEach((word,i) => setStyle(word, 'opacity', String(.22+.78*clamp(progress*words.length-i))));
+    }
+    if (footerBox) {
+      const distance = Math.min(footerBox.height, viewportHeight);
+      const progress = distance > 0 ? clamp((viewportHeight-footerBox.top)/distance) : 0;
+      setStyle(footerHead, 'transform', `translateY(${(1-progress)*70}%) rotate(${12+(1-progress)*16}deg)`);
+    }
+  }
+  function requestUpdate() {
+    if (frame === null && !reduced.matches && !document.hidden) frame = requestAnimationFrame(update);
+  }
   addEventListener('scroll',requestUpdate,{passive:true});addEventListener('resize',requestUpdate,{passive:true});
-  document.fonts.ready.then(requestUpdate);
-  const skipEntrance=()=>{hero.getAnimations({subtree:true}).forEach(animation=>{if(animation instanceof CSSAnimation)animation.finish();});};
+  document.fonts?.ready?.then(requestUpdate);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelUpdate();
+    else requestUpdate();
+  });
+  const skipEntrance=()=>{
+    if (!hero?.getAnimations || !window.CSSAnimation) return;
+    hero.getAnimations({subtree:true}).forEach(animation=>{if(animation instanceof window.CSSAnimation)animation.finish();});
+  };
   ['wheel','touchstart','keydown'].forEach(event=>addEventListener(event,skipEntrance,{passive:true,once:true}));
   reduced.addEventListener('change',()=>{
-    if(reduced.matches){document.getAnimations().forEach(a=>a.finish());[left,right,objects,head,footerHead].forEach(el=>{if(el)el.style.transform='';});words.forEach(word=>word.style.opacity='1');}
+    if(reduced.matches){cancelUpdate();document.getAnimations?.().forEach(a=>a.finish());[left,right,objects,head,footerHead].forEach(el=>setStyle(el,'transform',''));words.forEach(word=>setStyle(word,'opacity','1'));}
     else requestUpdate();
   });
   requestUpdate();
@@ -65,13 +101,14 @@
   const player = document.getElementById('performance-player');
   let opener;
   document.querySelectorAll('[data-play-video]').forEach(button=>button.addEventListener('click',()=>{
-    if(typeof dialog.showModal!=='function'){window.open('https://fast.wistia.net/embed/iframe/to40tf54hb','_blank','noopener');return;}
+    if(!dialog || !player || typeof dialog.showModal!=='function'){window.open('https://fast.wistia.net/embed/iframe/to40tf54hb','_blank','noopener');return;}
+    if(dialog.open)return;
     opener=button;const iframe=document.createElement('iframe');
     iframe.src='https://fast.wistia.net/embed/iframe/to40tf54hb?seo=false&videoFoam=true&autoplay=true';
     iframe.title=document.documentElement.lang==='da'?'Flow & Green spiller No Diggity':'Flow & Green performing No Diggity';
     iframe.allow='autoplay; fullscreen';iframe.allowFullscreen=true;player.replaceChildren(iframe);dialog.showModal();
   }));
-  document.querySelector('[data-close-video]').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();});
-  dialog.addEventListener('close',()=>{player.replaceChildren();opener?.focus();});
+  document.querySelector('[data-close-video]')?.addEventListener('click',()=>dialog?.close());
+  dialog?.addEventListener('click',event=>{if(event.target!==dialog)return;const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();});
+  dialog?.addEventListener('close',()=>{player?.replaceChildren();opener?.focus();});
 })();

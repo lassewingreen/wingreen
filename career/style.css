@@ -24,3 +24,13 @@
 @media(max-width:1000px){.hub-results,.hub-goals,.hub-tools{gap:45px}}
 @media(max-width:700px){.cv-downloads{gap:13px 20px}.hero-side .cv-downloads .text-link{font-size:12px}.cv-result-list article{gap:10px;grid-template-columns:20px minmax(0,1fr)}.cv-result-list h3{font-size:14px}.cv-goal-list strong{font-size:13px}.hub-results,.hub-goals,.hub-tools{display:block;padding:50px 0}.hub-result-list,.hub-goal-list,.hub-tool-list{margin-top:35px}.hub-result-list article{gap:13px;grid-template-columns:22px minmax(0,1fr)}.hub-result-list p,.hub-goal-list span,.hub-tool-list dd{font-size:12px}.hub-ai-callout{padding:32px 25px;margin-top:45px}.hub-ai-callout h2{font-size:30px}.hub-ai-callout>p:not(.eyebrow){font-size:12px}}
 @media print{.cv-result-list article,.cv-goal-list li{break-inside:avoid}.cv-result-list article{padding:2.5mm 0;gap:3mm}.cv-result-list h3{font-size:11pt;margin-bottom:1.5mm}.cv-result-list p,.cv-goal-list span,.role>p,.cv-course-section>p{font-size:9.5pt;line-height:1.5}.cv-goal-list li{padding:2mm 0}.cv-goal-list strong{font-size:10pt}.print-skills .cv-tool-list{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.cv-tool-list dt,.cv-tool-list dd{font-size:9pt}.cv-tool-list>div{margin-bottom:2mm}.cv-course-section>p{margin-bottom:3mm}}
+
+/* Comfortable screen reading; retain the compact print layout above. */
+@media screen{
+.profile,.role li,.role>p,.past-role p,.cv-result-list p,.cv-goal-list span,.cv-tool-list dd,.cv-course-section>p,.education p,.cv-sidebar p,.cv-sidebar a,.hub-timeline p,.career-hub .hub-timeline p,.focus-list p,.education-summary p,.hub-result-list p,.hub-goal-list span,.hub-tool-list dd,.hub-ai-callout>p:not(.eyebrow),.hero .subtitle,.hero-side p,.hub-section-heading>p:last-child,.closing p{font-size:1rem;line-height:1.7}
+.role h4,.past-role h3,.cv-result-list h3,.education h3,.cv-goal-list strong{font-size:1.0625rem;line-height:1.4}
+.cv-tool-list dt,.hub-tool-list dt{font-size:.9375rem;line-height:1.5}
+.nav,.button,.text-link,.hero-side .cv-downloads .text-link,.hub-contact a{font-size:.875rem}
+.button{min-height:44px}
+.cv-sidebar h2,.eyebrow,.role .date,.past-role .role-meta,.company-heading p,.company-heading .date,.timeline-top>span,.context-strip,.hub-strip,.pdf-note,.hero-side .pdf-note,.career-hub .pdf-note,.footer-inner,.print-button{font-size:.75rem}
+}
