@@ -1,0 +1,24 @@
+Official logo sources — retrieved 2 December 2026
+
+claude.svg
+Claude asterisk/logomark, representing Claude and Claude Code.
+Source: https://claude.com/product/claude-code
+Extracted the original orange (#D97757) asterisk path from the page’s inline Claude wordmark SVG.
+Original path geometry and brand fill are unchanged; standalone SVG wrapper crops the wordmark to the asterisk’s original 0 0 125 125 coordinate area.
+This is the Claude brand asterisk, not a separate Claude Code product wordmark.
+Brand owner: Anthropic.
+
+codex.svg
+OpenAI black Blossom/knot logomark, representing the OpenAI tool ecosystem including Codex.
+Source page: https://openai.com/brand/
+Official logo kit: https://cdn.openai.com/brand/openai-logos.zip
+Archive member: OpenAI-logos/SVGs/OAI_OpenAI-Blossom_Black.svg
+Copied byte for byte from the official kit; geometry, black fill and official canvas are unchanged.
+This is the OpenAI logo, not a distinct Codex product logo; the local filename follows the website’s tool slot.
+Brand owner: OpenAI.
+
+These trademarks remain the property of their respective owners. Used to identify tools; no affiliation or endorsement implied.
+
+html.svg
+Original generic HTML code-tag symbol (</>), drawn as three SVG paths for this site.
+Not the W3C HTML5 shield or an official W3C logo. Site palette: #b84e1e.

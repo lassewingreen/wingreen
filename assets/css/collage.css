@@ -91,3 +91,21 @@ footer.band{overflow:visible}.footer-sticker{overflow:hidden}
 
 /* Allow interest cards to shrink below their illustrations on narrow screens. */
 .outside-grid>*{min-width:0}.wheels{max-width:100%}
+
+/* Professional tools sit in front of the hobby cutouts, along the forehead.
+   The portrait wrapper shares scroll movement with its three links. */
+.portrait{position:relative;z-index:5;will-change:transform}
+.portrait .head{will-change:auto}
+.tech-links{position:absolute;top:0;left:18%;width:46%;display:flex;align-items:center;gap:4%;transform:translateY(-76%);z-index:6}
+.tech-link{--tilt:0deg;position:relative;display:grid;place-items:center;flex:1;min-width:44px;aspect-ratio:1;border:3px solid var(--paper);border-radius:18%;background:var(--paper);transform:rotate(var(--tilt));box-shadow:0 3px 8px #170c1640,0 0 8px #fff4e833;transition:translate .25s var(--ease),scale .25s var(--ease)}
+.tech-claude{--tilt:-10deg;translate:0 4%}
+.tech-codex{--tilt:3deg;translate:0 -7%;border-radius:50%}
+.tech-html{--tilt:10deg;translate:0 5%}
+.tech-link img{width:77%;height:77%;object-fit:contain;pointer-events:none}
+.tech-codex img{width:100%;height:100%}
+.tech-tip{position:absolute;left:50%;bottom:calc(100% + 10px);width:max-content;padding:7px 10px;border-radius:20px;background:var(--paper);color:var(--wine);font-size:12px;font-weight:600;line-height:1.3;transform:translateX(-50%) rotate(calc(-1 * var(--tilt)));opacity:0;pointer-events:none;transition:opacity .2s}
+.tech-link:focus-visible{outline:3px solid var(--orange);outline-offset:4px;z-index:2}
+.tech-link:focus-visible .tech-tip{opacity:1}
+@media(hover:hover){.tech-link:hover{scale:1.06;z-index:2}.tech-link:hover .tech-tip{opacity:1}}
+@media(max-width:767px){.tech-links{left:15%;width:52%}.tech-link{border-width:2px}}
+@media(prefers-reduced-motion:reduce){.portrait{transform:none!important}}
